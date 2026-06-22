@@ -1,0 +1,614 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --up-color: #22c55e;
+    --up-bg: rgba(34, 197, 94, 0.1);
+    --down-color: #ef4444;
+    --down-bg: rgba(239, 68, 68, 0.1);
+    --border-color: #334155;
+    --accent-color: #3b82f6;
+
+    --buy-color: #10b981;
+    --hold-color: #eab308;
+    --sell-color: #f43f5e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+.header-content h1 i {
+    -webkit-text-fill-color: var(--accent-color);
+    margin-right: 10px;
+}
+
+.header-content p {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.search-section {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.search-subtitle {
+    color: #e2e8f0;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-container input {
+    background-color: #0b1120;
+    /* Darker background inside input */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Subtle border */
+    color: #94a3b8;
+    padding: 0.85rem 1.5rem;
+    border-radius: 9999px;
+    /* Fully rounded/pill shape */
+    font-size: 0.95rem;
+    flex-grow: 1;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.search-container input::placeholder {
+    color: #475569;
+}
+
+.search-container input:focus {
+    border-color: rgba(59, 130, 246, 0.5);
+    background-color: #0f172a;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.search-container button {
+    background-color: #3b82f6;
+    /* Modern Blue */
+    color: white;
+    border: none;
+    padding: 0.85rem 2.5rem;
+    border-radius: 9999px;
+    /* Pill shape */
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.search-container button:hover {
+    background-color: #2563eb;
+    box-shadow: 0 6px 14px rgba(59, 130, 246, 0.4);
+}
+
+.search-container button:active {
+    transform: scale(0.96);
+}
+
+.search-container button:disabled {
+    background-color: #334155;
+    color: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.dashboard {
+    max-width: 1400px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.stock-card-content {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    position: relative;
+    z-index: 5;
+    background: transparent;
+}
+
+/* Glowing Gradient Effect via Pseudo-element (Restored) */
+.stock-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    /* Border thickness */
+    border-radius: 18px;
+    /* Slightly larger than card */
+    background: linear-gradient(45deg, #ff00cc, #3333ff, #00ffff, #ff00cc);
+    background-size: 400%;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    filter: blur(8px);
+    animation: glowing 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes glowing {
+    0% {
+        background-position: 0 0;
+    }
+
+    50% {
+        background-position: 400% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.pc-card-shell:hover .stock-card::before,
+.pc-card-shell.active .stock-card::before {
+    opacity: 1;
+}
+
+.card-header {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: none;
+    background-color: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-watermark {
+    position: absolute;
+    right: -25px;
+    bottom: -25px;
+    width: 170px;
+    height: 170px;
+    opacity: 0.08;
+    filter: invert(1) brightness(2) contrast(1.5);
+    mix-blend-mode: overlay;
+    object-fit: contain;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 0.4s ease, opacity 0.4s ease, filter 0.4s ease;
+}
+
+.stock-card:hover .card-watermark {
+    transform: scale(1.08) rotate(-5deg);
+    opacity: 0.18;
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+.company-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    padding: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    flex-shrink: 0;
+}
+
+.company-name {
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.price-container {
+    text-align: left;
+    margin-top: 1.5rem;
+}
+
+.current-price {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.price-change {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: 0.75rem;
+}
+
+/* Trend Colors applied dynamically */
+.stock-card.up-trend .price-change {
+    background-color: var(--up-bg);
+    color: var(--up-color);
+    box-shadow: 0 0 10px var(--up-bg);
+}
+
+.stock-card.down-trend .price-change {
+    background-color: var(--down-bg);
+    color: var(--down-color);
+    box-shadow: 0 0 10px var(--down-bg);
+}
+
+.card-body {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.metrics,
+.analyst-info,
+.news-section {
+    min-width: 0;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    background-color: transparent;
+    padding: 0;
+    border-radius: 0;
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 12px;
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.metric-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.analyst-info h3,
+.extra-financials h3,
+.auto-analysis-container h3,
+.news-section h3 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.auto-analysis-container {
+    background-color: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    padding: 1rem;
+    border-radius: 12px;
+    margin-top: 0.5rem;
+}
+
+.auto-analysis-container h3 {
+    margin-bottom: 0.5rem;
+    color: #60a5fa;
+}
+
+.auto-analysis-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    font-style: italic;
+}
+
+.recommendations {
+    display: flex;
+    gap: 10px;
+}
+
+.rec-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.rec-count {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.rec-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.rec-item.buy {
+    color: var(--buy-color);
+}
+
+.rec-item.hold {
+    color: var(--hold-color);
+}
+
+.rec-item.sell {
+    color: var(--sell-color);
+}
+
+.news-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.news-list li a {
+    color: var(--text-primary);
+    text-decoration: none;
+    display: block;
+    padding: 0.75rem;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.03);
+    transition: background-color 0.2s;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.news-list li a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--accent-color);
+}
+
+/* --- v8 UI Polish --- */
+
+/* Market Status Badge */
+.market-status {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 12px;
+    margin-left: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    vertical-align: middle;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.market-status.open {
+    color: var(--color-up);
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.market-status.closed {
+    color: var(--color-down);
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+}
+
+.market-status span.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    background: var(--text-secondary);
+}
+
+.market-status.open span.dot {
+    background: var(--color-up);
+    box-shadow: 0 0 8px var(--color-up);
+    animation: pulse-status 2s infinite;
+}
+
+.market-status.closed span.dot {
+    background: var(--color-down);
+    opacity: 0.6;
+}
+
+@keyframes pulse-status {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+/* Sparkline Canvas */
+.sparkline {
+    margin-top: 10px;
+    display: block;
+    opacity: 0.95;
+    border-radius: 4px;
+}
+
+/* Skeleton Loader */
+.skeleton-wrapper {
+    cursor: default;
+}
+
+.skeleton-card {
+    background: var(--card-bg-gradient);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+}
+
+:root {
+    --skeleton-bg: linear-gradient(90deg, rgba(255, 255, 255, 0.02) 25%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.02) 75%);
+    --skeleton-bg-size: 400% 100%;
+}
+
+.skeleton-header {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.skeleton-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.skeleton-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--skeleton-bg);
+    background-size: var(--skeleton-bg-size);
+    animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-lines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skeleton-line {
+    background: var(--skeleton-bg);
+    background-size: var(--skeleton-bg-size);
+    height: 12px;
+    border-radius: 6px;
+    animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-line.title {
+    width: 60%;
+    height: 18px;
+}
+
+.skeleton-line.subtitle {
+    width: 40%;
+}
+
+.skeleton-price {
+    width: 50%;
+    height: 35px;
+    border-radius: 8px;
+    background: var(--skeleton-bg);
+    background-size: var(--skeleton-bg-size);
+    animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.skeleton-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.skeleton-line.box {
+    width: 100%;
+    height: 55px;
+    border-radius: 8px;
+}
+
+.skeleton-line.long {
+    width: 90%;
+    height: 12px;
+    margin-bottom: 5px;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}

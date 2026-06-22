@@ -1,0 +1,23 @@
+/* Rest of the file unchanged, adding responsive styles */
+@media (max-width: 1024px) {
+    .stock-card {
+        grid-template-columns: 1fr;
+    }
+
+    .card-header {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .price-container {
+        margin-top: 0;
+        text-align: right;
+    }
+
+    .card-body {
+        grid-template-columns: 1fr;
+    }
+}
